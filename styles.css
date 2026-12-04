@@ -277,13 +277,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .fit__photo { flex: 0 1 443px; width: 443px; height: 620px; object-fit: cover; min-width: 0; }
 
 /* ---------- портфолио ---------- */
-.portfolio { background: var(--paper); padding-top: 120px; }
+/* отступы как в «Отзывах»: 120 сверху и снизу, 64 от заголовка до фото */
+.portfolio { background: var(--red); color: #fff; padding: 120px 0; }
 .portfolio__head { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
 .portfolio__row {
   max-width: var(--max);
-  margin: 0 auto;
+  margin: 64px auto 0;
   gap: 24px;
-  padding: 56px var(--pad) 0;
+  padding: 0 var(--pad);
   overflow: visible;
 }
 /* шесть фото по две колонки сетки из 12 */
@@ -296,7 +297,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ---------- услуги ---------- */
 .services { background: var(--paper); }
-.services > * { max-width: var(--max); margin-left: auto; margin-right: auto; }
+.services > * { max-width: calc(var(--max) - 2 * var(--pad)); margin-left: auto; margin-right: auto; }
 .services { padding: 120px var(--pad); }
 .services__hint { color: var(--red); font-size: 14px; letter-spacing: -0.01em; }
 .services__list { margin-top: 56px; }
@@ -550,9 +551,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .fit__photo { display: none; }
 
   /* портфолио */
-  .portfolio { padding-top: 72px; }
+  .portfolio { padding: 72px 0 80px; }
   .portfolio__head { padding: 0 20px; }
-  .portfolio__row { gap: 16px; padding: 32px 20px 0; overflow-x: auto; }
+  .portfolio__row { margin-top: 32px; gap: 8px; padding: 0 20px; overflow-x: auto; }
   .portfolio__row img { flex: 0 0 auto; width: auto; height: 300px; }
 
   /* услуги */
