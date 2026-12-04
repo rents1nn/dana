@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dana, стилист и арт-директор, Оренбург и онлайн</title>
+  <meta name="description" content="Стилист и арт-директор Dana. Разбор гардероба, стилист на месяц, арт-директор на съёмку, консультации. Оренбург и онлайн.">
+  <!-- Шрифты подключены локально, без запросов к Google -->
+  <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="preload" href="assets/img/dana.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Шапка -->
+  <header class="header">
+    <nav class="header__nav" aria-label="Основное меню">
+      <a href="#portfolio">портфолио</a>
+      <a href="#services">услуги</a>
+      <a href="#reviews">отзывы</a>
+      <a href="#looks">образы</a>
+      <a href="#faq">вопросы</a>
+      <a href="#contacts">контакты</a>
+    </nav>
+    <a class="btn btn--red header__cta" href="https://t.me/pizzahubbbd?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D1%82%D0%B5%D0%B1%D0%B5" target="_blank" rel="noopener">Записаться</a>
+    <button class="btn btn--ink header__menu" type="button" aria-expanded="false" aria-controls="mobile-menu">МЕНЮ</button>
+  </header>
+
+  <!-- Мобильное меню -->
+  <div class="mmenu" id="mobile-menu" hidden>
+    <button class="btn btn--light mmenu__close" type="button">ЗАКРЫТЬ</button>
+    <nav class="mmenu__nav" aria-label="Мобильное меню">
+      <a href="#portfolio">портфолио</a>
+      <a href="#services">услуги</a>
+      <a href="#reviews">отзывы</a>
+      <a href="#looks">образы</a>
+      <a href="#faq">вопросы</a>
+      <a href="#contacts">контакты</a>
+    </nav>
+    <a class="btn btn--red mmenu__cta" href="https://t.me/pizzahubbbd?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D1%82%D0%B5%D0%B1%D0%B5" target="_blank" rel="noopener">Записаться</a>
+  </div>
+
+  <main>
+
+    <!-- Первый экран -->
+    <section class="hero" aria-label="Dana, стилист и арт-директор">
+      <div class="hero__stage">
+        <img class="hero__photo" src="assets/img/dana.webp" alt="Dana в чёрном лаковом образе с плюшевым мишкой" width="1451" height="2400" fetchpriority="high">
+
+        <figure class="card hero__card hero__card--wardrobe">
+          <img src="assets/img/wardrobe.webp" alt="Вешалки с чёрной одеждой и сумки на полке" width="630" height="787">
+          <figcaption><span>гардероб</span><span class="card__num">(01)</span></figcaption>
+        </figure>
+        <figure class="card hero__card hero__card--details">
+          <img src="assets/img/details.webp" alt="Рука с массивными браслетами и сумкой в заклёпках" width="630" height="788">
+          <figcaption><span>детали</span><span class="card__num">(02)</span></figcaption>
+        </figure>
+        <figure class="card hero__card hero__card--individuality">
+          <img src="assets/img/individuality.webp" alt="Девушка с длинными волосами в чёрном образе" width="630" height="788">
+          <figcaption><span>индивидуальность</span><span class="card__num">(03)</span></figcaption>
+        </figure>
+
+        <h1 class="hero__title">
+          <span class="hero__name">DANA</span>
+          <span class="hero__role">СТИЛИСТ И&nbsp;АРТ-ДИРЕКТОР</span>
+        </h1>
+
+        <p class="hero__intro">Помогу найти свой стиль, собрать гардероб под твой бюджет и&nbsp;придумать образ для события или&nbsp;съёмки.</p>
+
+        <figure class="hero__studio">
+          <img src="assets/img/studio.webp" alt="Dana в студии среди вешалок с одеждой" width="1024" height="820">
+          <figcaption><span class="hero__studio-label">ОНЛАЙН И&nbsp;ОРЕНБУРГ</span><span class="card__num">(04)</span></figcaption>
+        </figure>
+
+        <div class="hero__ribbon">ОНЛАЙН И&nbsp;ОРЕНБУРГ</div>
+      </div>
+    </section>
+
+    <!-- Полоса фото (только мобильная) -->
+    <section class="photostrip" aria-label="Гардероб, детали, индивидуальность">
+      <div class="scroller photostrip__row">
+        <figure class="card card--dark">
+          <img src="assets/img/wardrobe.webp" alt="" width="630" height="787" loading="lazy">
+          <figcaption><span>гардероб</span><span class="card__num">(01)</span></figcaption>
+        </figure>
+        <figure class="card card--dark">
+          <img src="assets/img/details.webp" alt="" width="630" height="788" loading="lazy">
+          <figcaption><span>детали</span><span class="card__num">(02)</span></figcaption>
+        </figure>
+        <figure class="card card--dark">
+          <img src="assets/img/individuality.webp" alt="" width="630" height="788" loading="lazy">
+          <figcaption><span>индивидуальность</span><span class="card__num">(03)</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Кому подойдёт -->
+    <section class="fit" aria-labelledby="fit-title">
+      <div class="fit__text">
+        <h2 class="h2" id="fit-title">КОМУ ПОДОЙДЁТ</h2>
+        <ol class="fit__list">
+          <li><span class="fit__num">(01)</span><p>Не понимаете, как одеждой показать характер и&nbsp;свои сильные стороны.</p></li>
+          <li><span class="fit__num">(02)</span><p>Вещи в&nbsp;шкафу больше не&nbsp;радуют и&nbsp;ничего не&nbsp;говорят о&nbsp;вас.</p></li>
+          <li><span class="fit__num">(03)</span><p>Вешалки ломятся, а&nbsp;собрать образ всё равно не&nbsp;из&nbsp;чего.</p></li>
+          <li><span class="fit__num">(04)</span><p>Хочется интересных вещей, но&nbsp;непонятно, где их&nbsp;искать.</p></li>
+          <li><span class="fit__num">(05)</span><p>Плотный график, и&nbsp;на&nbsp;сборы просто не&nbsp;остаётся времени.</p></li>
+          <li><span class="fit__num">(06)</span><p>Шопинг выматывает, а&nbsp;примерочные превращаются в&nbsp;стресс.</p></li>
+        </ol>
+        <a class="btn btn--wine fit__cta" href="https://t.me/pizzahubbbd?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D1%82%D0%B5%D0%B1%D0%B5" target="_blank" rel="noopener">Записаться</a>
+      </div>
+      <img class="fit__photo" src="assets/img/mirror.webp" alt="Dana фотографирует свой образ в круглом зеркале" width="572" height="800" loading="lazy">
+    </section>
+
+    <!-- Портфолио -->
+    <section class="portfolio" id="portfolio" aria-label="Портфолио">
+      <div class="scroller portfolio__row">
+        <img style="--w:191" src="assets/img/portfolio-01.webp" alt="Образ в платье с цветочным принтом на траве" width="1333" height="2000" loading="lazy">
+        <img style="--w:177" src="assets/img/portfolio-02.webp" alt="Красное худи, плиссированная юбка и красная сумка" width="600" height="800" loading="lazy">
+        <img style="--w:193" src="assets/img/portfolio-03.webp" alt="Образ с клетчатой юбкой на фоне кованых ворот" width="640" height="800" loading="lazy">
+        <img style="--w:180" src="assets/img/portfolio-04.webp" alt="Кожаная куртка и брюки в полоску" width="640" height="800" loading="lazy">
+        <img style="--w:319" src="assets/img/portfolio-05.webp" alt="Чёрный жакет, белая рубашка и кожаная сумка" width="800" height="710" loading="lazy">
+        <img style="--w:229" src="assets/img/portfolio-06.webp" alt="Платье с цветочным принтом и длинные перчатки" width="820" height="1024" loading="lazy">
+      </div>
+    </section>
+
+    <!-- Услуги -->
+    <section class="services" id="services" aria-labelledby="services-title">
+      <div class="section-head">
+        <h2 class="h2" id="services-title">УСЛУГИ</h2>
+        <p class="services__hint">Нажмите, чтобы раскрыть</p>
+      </div>
+
+      <div class="services__list" data-accordion>
+        <article class="svc is-open">
+          <button class="svc__head" type="button" aria-expanded="true">
+            <span class="svc__num">(01)</span>
+            <span class="svc__title">РАЗБОР ГАРДЕРОБА</span>
+            <span class="svc__price">4&nbsp;500&nbsp;₽</span>
+            <span class="svc__icon" aria-hidden="true"></span>
+          </button>
+          <div class="svc__body">
+            <p class="svc__desc">Вместе смотрим всё, что висит и&nbsp;лежит в&nbsp;шкафу. Решаем, что оставить, что переделать, а&nbsp;с&nbsp;чем попрощаться, и&nbsp;собираем новые образы из&nbsp;ваших вещей.</p>
+            <div class="svc__inc">
+              <p class="svc__inc-title">Что входит:</p>
+              <ul><li>примерка и&nbsp;отбор вещей</li><li>готовые сочетания с&nbsp;фото</li><li>список того, чего не&nbsp;хватает</li></ul>
+            </div>
+            <div class="svc__book">
+              <p class="svc__format">Офлайн / онлайн</p>
+              <a class="btn btn--white" href="https://t.me/pizzahubbbd?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%80%D0%B0%D0%B7%D0%B1%D0%BE%D1%80%20%D0%B3%D0%B0%D1%80%D0%B4%D0%B5%D1%80%D0%BE%D0%B1%D0%B0" target="_blank" rel="noopener">ЗАПИСАТЬСЯ</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="svc">
+          <button class="svc__head" type="button" aria-expanded="false">
+            <span class="svc__num">(02)</span>
+            <span class="svc__title">СТИЛИСТ НА&nbsp;МЕСЯЦ</span>
+            <span class="svc__price">10&nbsp;000&nbsp;₽</span>
+            <span class="svc__icon" aria-hidden="true"></span>
+          </button>
+          <div class="svc__body">
+            <p class="svc__desc">Месяц на&nbsp;связи: помогаю собирать образы на&nbsp;каждый день и&nbsp;к&nbsp;событиям, подсказываю, что купить, и&nbsp;проверяю сочетания по&nbsp;фото.</p>
+            <div class="svc__inc">
+              <p class="svc__inc-title">Что входит:</p>
+              <ul><li>образы под ваш график</li><li>подборки вещей под бюджет</li><li>ответы в&nbsp;переписке</li></ul>
+            </div>
+            <div class="svc__book">
+              <p class="svc__format">Офлайн / онлайн</p>
+              <a class="btn btn--white" href="https://t.me/pizzahubbbd?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D1%81%D1%82%D0%B8%D0%BB%D0%B8%D1%81%D1%82%D0%B0%20%D0%BD%D0%B0%20%D0%BC%D0%B5%D1%81%D1%8F%D1%86" target="_blank" rel="noopener">ЗАПИСАТЬСЯ</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="svc">
+          <button class="svc__head" type="button" aria-expanded="false">
+            <span class="svc__num">(03)</span>
+            <span class="svc__title">АРТ-ДИРЕКТОР НА&nbsp;СЪЁМКУ</span>
+            <span class="svc__price">6&nbsp;500&nbsp;₽</span>
+            <span class="svc__icon" aria-hidden="true"></span>
+          </button>
+          <div class="svc__body">
+            <p class="svc__desc">Придумываю идею съёмки, собираю образы и&nbsp;референсы, работаю на&nbsp;площадке, чтобы кадры получились цельными.</p>
+            <div class="svc__inc">
+              <p class="svc__inc-title">Что входит:</p>
+              <ul><li>концепция и&nbsp;мудборд</li><li>подбор образов</li><li>работа на&nbsp;съёмке</li></ul>
+            </div>
+            <div class="svc__book">
+              <p class="svc__format">Офлайн / онлайн</p>
+              <a class="btn btn--white" href="https://t.me/pizzahubbbd?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%B0%D1%80%D1%82-%D0%B4%D0%B8%D1%80%D0%B5%D0%BA%D1%82%D0%BE%D1%80%D0%B0%20%D0%BD%D0%B0%20%D1%81%D1%8A%D1%91%D0%BC%D0%BA%D1%83" target="_blank" rel="noopener">ЗАПИСАТЬСЯ</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="svc">
+          <button class="svc__head" type="button" aria-expanded="false">
+            <span class="svc__num">(04)</span>
+            <span class="svc__title">КОНСУЛЬТАЦИЯ</span>
+            <span class="svc__price">2&nbsp;500&nbsp;₽</span>
+            <span class="svc__icon" aria-hidden="true"></span>
+          </button>
+          <div class="svc__body">
+            <p class="svc__desc">Обсуждаем ваш образ жизни, гардероб и&nbsp;то, что хочется чувствовать в&nbsp;одежде. После встречи у&nbsp;вас будет понятное направление и&nbsp;первые шаги.</p>
+            <div class="svc__inc">
+              <p class="svc__inc-title">Что входит:</p>
+              <ul><li>разбор вашего запроса</li><li>направление стиля</li><li>список первых шагов</li></ul>
+            </div>
+            <div class="svc__book">
+              <p class="svc__format">Офлайн / онлайн</p>
+              <a class="btn btn--white" href="https://t.me/pizzahubbbd?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8E" target="_blank" rel="noopener">ЗАПИСАТЬСЯ</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="section-head reviews__head">
+        <h2 class="h2" id="reviews-title">ОТЗЫВЫ</h2>
+        <div class="reviews__ctrl">
+          <span class="reviews__count">(08)</span>
+          <button class="arrow-btn" type="button" data-scroll="-1" aria-label="Предыдущие отзывы"><img src="assets/icons/arrow-left.svg" alt="" width="22" height="22"></button>
+          <button class="arrow-btn" type="button" data-scroll="1" aria-label="Следующие отзывы"><img src="assets/icons/arrow-right.svg" alt="" width="22" height="22"></button>
+        </div>
+      </div>
+
+      <div class="reviews__body">
+        <blockquote class="reviews__quote">
+          <p>«Помогла не&nbsp;только собрать крутые образы, но&nbsp;и&nbsp;смотреть шире на&nbsp;стайлинг»</p>
+          <footer class="tag"><span class="tag__num">(01)</span>разбор гардероба</footer>
+        </blockquote>
+
+        <div class="scroller reviews__row" data-reviews>
+          <figure class="review">
+            <div class="review__shot"><img src="assets/img/review-01.webp" alt="Скриншот отзыва: «Дана, это была супер-работа!»" width="1280" height="798" loading="lazy"></div>
+            <figcaption class="tag"><span class="tag__num">(01)</span>разбор гардероба</figcaption>
+          </figure>
+          <figure class="review"><div class="review__shot review__shot--empty">скриншот переписки</div><figcaption class="tag"><span class="tag__num">(02)</span>стилист на&nbsp;месяц</figcaption></figure>
+          <figure class="review"><div class="review__shot review__shot--empty">скриншот переписки</div><figcaption class="tag"><span class="tag__num">(03)</span>консультация</figcaption></figure>
+          <figure class="review"><div class="review__shot review__shot--empty">скриншот переписки</div><figcaption class="tag"><span class="tag__num">(04)</span>арт-директор на&nbsp;съёмку</figcaption></figure>
+          <figure class="review"><div class="review__shot review__shot--empty">скриншот переписки</div><figcaption class="tag"><span class="tag__num">(05)</span>разбор гардероба</figcaption></figure>
+          <figure class="review"><div class="review__shot review__shot--empty">скриншот переписки</div><figcaption class="tag"><span class="tag__num">(06)</span>стилист на&nbsp;месяц</figcaption></figure>
+          <figure class="review"><div class="review__shot review__shot--empty">скриншот переписки</div><figcaption class="tag"><span class="tag__num">(07)</span>консультация</figcaption></figure>
+          <figure class="review"><div class="review__shot review__shot--empty">скриншот переписки</div><figcaption class="tag"><span class="tag__num">(08)</span>арт-директор на&nbsp;съёмку</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Образы -->
+    <section class="looks" id="looks" aria-label="Образы">
+      <div class="scroller looks__row">
+        <img src="assets/img/look-01.webp" alt="Образ: серый кардиган с мехом, бирюзовая юбка, бежевые туфли" width="1060" height="1484" loading="lazy">
+        <img src="assets/img/look-02.webp" alt="Образ: синий корсет, чёрная юбка, перчатки с мехом" width="1061" height="1483" loading="lazy">
+        <img src="assets/img/look-03.webp" alt="Образ: синий кардиган, кожаная куртка, юбка с запахом" width="1061" height="1483" loading="lazy">
+        <img src="assets/img/look-04.webp" alt="Образ: синий жакет, юбка с бахромой, розовая сумка" width="1060" height="1484" loading="lazy">
+        <img src="assets/img/look-05.webp" alt="Образ: пуховик, розовые джинсы, фиолетовый шарф" width="1060" height="1484" loading="lazy">
+        <img src="assets/img/look-06.webp" alt="Образ из подборки" width="1060" height="1484" loading="lazy">
+        <img src="assets/img/look-07.webp" alt="Образ из подборки" width="1060" height="1481" loading="lazy">
+        <img src="assets/img/look-08.webp" alt="Образ из подборки" width="1060" height="1484" loading="lazy">
+        <img src="assets/img/look-09.webp" alt="Образ из подборки" width="1060" height="1484" loading="lazy">
+        <img src="assets/img/look-10.webp" alt="Образ из подборки" width="1060" height="1481" loading="lazy">
+        <img src="assets/img/look-11.webp" alt="Образ из подборки" width="1060" height="1484" loading="lazy">
+      </div>
+    </section>
+
+    <!-- Вопросы -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 class="h2" id="faq-title">ВОПРОСЫ</h2>
+      <div class="faq__list" data-accordion>
+        <div class="qa is-open">
+          <button class="qa__head" type="button" aria-expanded="true">
+            <span class="qa__num">(01)</span>
+            <span class="qa__q">С ЧЕГО НАЧАТЬ, ЕСЛИ Я&nbsp;НЕ&nbsp;ПОНИМАЮ, КАКОЙ СТИЛЬ МНЕ НУЖЕН?</span>
+            <span class="qa__icon" aria-hidden="true"></span>
+          </button>
+          <p class="qa__a">С&nbsp;этим приходит большинство, и&nbsp;это нормально. Начните с&nbsp;консультации: обсудим, как вы&nbsp;живёте, что носите сейчас и&nbsp;что хочется чувствовать в&nbsp;одежде. После встречи у&nbsp;вас будет понятное направление и&nbsp;первые шаги.</p>
+        </div>
+        <div class="qa">
+          <button class="qa__head" type="button" aria-expanded="false">
+            <span class="qa__num">(02)</span>
+            <span class="qa__q">ПРИДЁТСЯ ВЫБРОСИТЬ ПОЛОВИНУ ГАРДЕРОБА?</span>
+            <span class="qa__icon" aria-hidden="true"></span>
+          </button>
+          <p class="qa__a">Нет. Я&nbsp;не&nbsp;переделываю вас и&nbsp;не&nbsp;заставляю расставаться с&nbsp;любимым. На&nbsp;разборе ищем, как по-новому носить то, что уже есть. Уходят только вещи, которые не&nbsp;нравятся вам самой.</p>
+        </div>
+        <div class="qa">
+          <button class="qa__head" type="button" aria-expanded="false">
+            <span class="qa__num">(03)</span>
+            <span class="qa__q">НУЖНО БУДЕТ МНОГО ТРАТИТЬ НА&nbsp;НОВЫЕ ВЕЩИ?</span>
+            <span class="qa__icon" aria-hidden="true"></span>
+          </button>
+          <p class="qa__a">Бюджет называете вы, и&nbsp;я&nbsp;работаю в&nbsp;его рамках. Часто гардеробу не&nbsp;хватает всего нескольких вещей, чтобы всё начало сочетаться. Список покупок собираю под ваши деньги, а&nbsp;не&nbsp;под тренды.</p>
+        </div>
+        <div class="qa">
+          <button class="qa__head" type="button" aria-expanded="false">
+            <span class="qa__num">(04)</span>
+            <span class="qa__q">МНЕ НЕЛОВКО ПОКАЗЫВАТЬ ШКАФ И&nbsp;ФИГУРУ</span>
+            <span class="qa__icon" aria-hidden="true"></span>
+          </button>
+          <p class="qa__a">Я&nbsp;не&nbsp;оцениваю и&nbsp;не&nbsp;критикую. Моя задача найти то, в&nbsp;чём вам удобно и&nbsp;красиво, а&nbsp;не&nbsp;подогнать вас под чужой стандарт. Беспорядок в&nbsp;шкафу как раз повод встретиться.</p>
+        </div>
+        <div class="qa">
+          <button class="qa__head" type="button" aria-expanded="false">
+            <span class="qa__num">(05)</span>
+            <span class="qa__q">МОЖНО РАБОТАТЬ ОНЛАЙН, ЕСЛИ Я&nbsp;НЕ&nbsp;В&nbsp;ОРЕНБУРГЕ?</span>
+            <span class="qa__icon" aria-hidden="true"></span>
+          </button>
+          <p class="qa__a">Да. Консультацию и&nbsp;стилиста на&nbsp;месяц можно пройти онлайн: созваниваемся по&nbsp;видео, вы&nbsp;присылаете фото вещей, а&nbsp;образы и&nbsp;подборки получаете в&nbsp;переписке. Разбор гардероба проходит у&nbsp;вас дома в&nbsp;Оренбурге.</p>
+        </div>
+        <div class="qa">
+          <button class="qa__head" type="button" aria-expanded="false">
+            <span class="qa__num">(06)</span>
+            <span class="qa__q">СКОЛЬКО ВРЕМЕНИ ЭТО ЗАЙМЁТ?</span>
+            <span class="qa__icon" aria-hidden="true"></span>
+          </button>
+          <p class="qa__a">Разбор гардероба занимает около трёх часов у&nbsp;вас дома. Остальные форматы подстраиваем под ваш график, чтобы работа со&nbsp;стилем не&nbsp;превращалась в&nbsp;ещё одну обязанность.</p>
+        </div>
+        <div class="qa">
+          <button class="qa__head" type="button" aria-expanded="false">
+            <span class="qa__num">(07)</span>
+            <span class="qa__q">МОЖНО ПОДАРИТЬ РАБОТУ СО&nbsp;СТИЛИСТОМ?</span>
+            <span class="qa__icon" aria-hidden="true"></span>
+          </button>
+          <p class="qa__a">Да, есть подарочный сертификат на&nbsp;любую услугу или на&nbsp;сумму. Это подарок, который точно не&nbsp;окажется лишним: подруге, сестре или маме. Напишите мне в&nbsp;Telegram, и&nbsp;я&nbsp;пришлю электронный сертификат с&nbsp;вашими пожеланиями.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Фото -->
+    <section class="banner" aria-label="Фото">
+      <img src="assets/img/sofa.webp" alt="Dana на чёрном кожаном диване в атласном платье и лаковых ботфортах" width="1440" height="567" loading="lazy">
+    </section>
+
+  </main>
+
+  <!-- Подвал -->
+  <footer class="footer" id="contacts">
+    <div class="footer__top">
+      <div class="footer__cta">
+        <p class="footer__title">ГОТОВЫ НАЙТИ<br>СВОЙ СТИЛЬ?</p>
+        <a class="btn btn--ink footer__btn" href="https://t.me/pizzahubbbd?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D1%82%D0%B5%D0%B1%D0%B5" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a>
+      </div>
+      <div class="footer__cols">
+        <nav class="footer__col" aria-label="Меню в подвале">
+          <p class="footer__label">МЕНЮ</p>
+          <a href="#portfolio">портфолио</a>
+          <a href="#services">услуги</a>
+          <a href="#reviews">отзывы</a>
+          <a href="#looks">образы</a>
+          <a href="#faq">вопросы</a>
+        </nav>
+        <div class="footer__col">
+          <p class="footer__label">СВЯЗЬ</p>
+          <a href="https://t.me/pizzahubbbd" target="_blank" rel="noopener">Telegram: @pizzahubbbd</a>
+          <p>Оренбург и&nbsp;онлайн</p>
+        </div>
+        <div class="footer__col">
+          <p class="footer__label">ДОКУМЕНТЫ</p>
+          <a class="u" href="#privacy">Политика обработки персональных данных</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <p>© 2026 Dana</p>
+      <p>Самозанятая Фамилия Имя Отчество, ИНН 000000000000</p>
+      <p>Информация на&nbsp;сайте не&nbsp;является публичной офертой</p>
+      <a class="u" href="#privacy">Политика обработки персональных данных</a>
+      <p>Дизайн и&nbsp;разработка by&nbsp;MariaK</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
