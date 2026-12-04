@@ -114,14 +114,17 @@
     </section>
 
     <!-- Портфолио -->
-    <section class="portfolio" id="portfolio" aria-label="Портфолио">
+    <section class="portfolio" id="portfolio" aria-labelledby="portfolio-title">
+      <div class="portfolio__head">
+        <h2 class="h2" id="portfolio-title">ПОРТФОЛИО</h2>
+      </div>
       <div class="scroller portfolio__row">
-        <img style="--w:191" src="assets/img/portfolio-01.webp" alt="Образ в платье с цветочным принтом на траве" width="1333" height="2000" loading="lazy">
-        <img style="--w:177" src="assets/img/portfolio-02.webp" alt="Красное худи, плиссированная юбка и красная сумка" width="600" height="800" loading="lazy">
-        <img style="--w:193" src="assets/img/portfolio-03.webp" alt="Образ с клетчатой юбкой на фоне кованых ворот" width="640" height="800" loading="lazy">
-        <img style="--w:180" src="assets/img/portfolio-04.webp" alt="Кожаная куртка и брюки в полоску" width="640" height="800" loading="lazy">
-        <img style="--w:319" src="assets/img/portfolio-05.webp" alt="Чёрный жакет, белая рубашка и кожаная сумка" width="800" height="710" loading="lazy">
-        <img style="--w:229" src="assets/img/portfolio-06.webp" alt="Платье с цветочным принтом и длинные перчатки" width="820" height="1024" loading="lazy">
+        <img src="assets/img/portfolio-01.webp" alt="Образ в платье с цветочным принтом на траве" width="1333" height="2000" loading="lazy">
+        <img src="assets/img/portfolio-02.webp" alt="Красное худи, плиссированная юбка и красная сумка" width="600" height="800" loading="lazy">
+        <img src="assets/img/portfolio-03.webp" alt="Образ с клетчатой юбкой на фоне кованых ворот" width="640" height="800" loading="lazy">
+        <img src="assets/img/portfolio-04.webp" alt="Кожаная куртка и брюки в полоску" width="640" height="800" loading="lazy">
+        <img src="assets/img/portfolio-05.webp" alt="Чёрный жакет, белая рубашка и кожаная сумка" width="800" height="710" loading="lazy">
+        <img src="assets/img/portfolio-06.webp" alt="Платье с цветочным принтом и длинные перчатки" width="820" height="1024" loading="lazy">
       </div>
     </section>
 
@@ -220,7 +223,6 @@
       <div class="section-head reviews__head">
         <h2 class="h2" id="reviews-title">ОТЗЫВЫ</h2>
         <div class="reviews__ctrl">
-          <span class="reviews__count">(08)</span>
           <button class="arrow-btn" type="button" data-scroll="-1" aria-label="Предыдущие отзывы"><img src="assets/icons/arrow-left.svg" alt="" width="22" height="22"></button>
           <button class="arrow-btn" type="button" data-scroll="1" aria-label="Следующие отзывы"><img src="assets/icons/arrow-right.svg" alt="" width="22" height="22"></button>
         </div>
@@ -250,18 +252,20 @@
 
     <!-- Образы -->
     <section class="looks" id="looks" aria-label="Образы">
-      <div class="scroller looks__row">
-        <img src="assets/img/look-01.webp" alt="Образ: серый кардиган с мехом, бирюзовая юбка, бежевые туфли" width="1060" height="1484" loading="lazy">
-        <img src="assets/img/look-02.webp" alt="Образ: синий корсет, чёрная юбка, перчатки с мехом" width="1061" height="1483" loading="lazy">
-        <img src="assets/img/look-03.webp" alt="Образ: синий кардиган, кожаная куртка, юбка с запахом" width="1061" height="1483" loading="lazy">
-        <img src="assets/img/look-04.webp" alt="Образ: синий жакет, юбка с бахромой, розовая сумка" width="1060" height="1484" loading="lazy">
-        <img src="assets/img/look-05.webp" alt="Образ: пуховик, розовые джинсы, фиолетовый шарф" width="1060" height="1484" loading="lazy">
-        <img src="assets/img/look-06.webp" alt="Образ из подборки" width="1060" height="1484" loading="lazy">
-        <img src="assets/img/look-07.webp" alt="Образ из подборки" width="1060" height="1481" loading="lazy">
-        <img src="assets/img/look-08.webp" alt="Образ из подборки" width="1060" height="1484" loading="lazy">
-        <img src="assets/img/look-09.webp" alt="Образ из подборки" width="1060" height="1484" loading="lazy">
-        <img src="assets/img/look-10.webp" alt="Образ из подборки" width="1060" height="1481" loading="lazy">
-        <img src="assets/img/look-11.webp" alt="Образ из подборки" width="1060" height="1484" loading="lazy">
+      <div class="looks__viewport">
+        <div class="looks__track" data-marquee>
+          <img src="assets/img/look-01.webp" alt="Образ: серый кардиган с мехом, бирюзовая юбка, бежевые туфли" width="1060" height="1484" loading="lazy">
+          <img src="assets/img/look-02.webp" alt="Образ: синий корсет, чёрная юбка, перчатки с мехом" width="1061" height="1483" loading="lazy">
+          <img src="assets/img/look-03.webp" alt="Образ: синий кардиган, кожаная куртка, юбка с запахом" width="1061" height="1483" loading="lazy">
+          <img src="assets/img/look-04.webp" alt="Образ: синий жакет, юбка с бахромой, розовая сумка" width="1060" height="1484" loading="lazy">
+          <img src="assets/img/look-05.webp" alt="Образ: пуховик, розовые джинсы, фиолетовый шарф" width="1060" height="1484" loading="lazy">
+          <img src="assets/img/look-06.webp" alt="Образ из подборки" width="1060" height="1484" loading="lazy">
+          <img src="assets/img/look-07.webp" alt="Образ из подборки" width="1060" height="1481" loading="lazy">
+          <img src="assets/img/look-08.webp" alt="Образ из подборки" width="1060" height="1484" loading="lazy">
+          <img src="assets/img/look-09.webp" alt="Образ из подборки" width="1060" height="1484" loading="lazy">
+          <img src="assets/img/look-10.webp" alt="Образ из подборки" width="1060" height="1481" loading="lazy">
+          <img src="assets/img/look-11.webp" alt="Образ из подборки" width="1060" height="1484" loading="lazy">
+        </div>
       </div>
     </section>
 
@@ -340,7 +344,7 @@
     <div class="footer__top">
       <div class="footer__cta">
         <p class="footer__title">ГОТОВЫ НАЙТИ<br>СВОЙ СТИЛЬ?</p>
-        <a class="btn btn--ink footer__btn" href="https://t.me/pizzahubbbd?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D1%82%D0%B5%D0%B1%D0%B5" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a>
+        <a class="btn btn--red footer__btn" href="https://t.me/pizzahubbbd?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D1%82%D0%B5%D0%B1%D0%B5" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a>
       </div>
       <div class="footer__cols">
         <nav class="footer__col" aria-label="Меню в подвале">

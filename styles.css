@@ -156,10 +156,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   gap: 6px;
   margin-top: 48px;
   font-family: var(--inter);
-  font-weight: 800;
-  font-size: 44px;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
 }
 .mmenu__nav a:active { color: var(--red-bright); }
@@ -172,7 +172,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .hero__stage {
   position: relative;
   max-width: var(--max);
-  height: calc(var(--u) * 900);
+  /* высоты округлены до целого пикселя: иначе на стыках блоков просвечивает тёмная линия */
+  height: round(calc(var(--u) * 900), 1px);
   margin: 0 auto;
 }
 .hero__stage > * { position: absolute; }
@@ -276,18 +277,20 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .fit__photo { flex: 0 1 443px; width: 443px; height: 620px; object-fit: cover; min-width: 0; }
 
 /* ---------- портфолио ---------- */
-.portfolio { background: var(--paper); }
+.portfolio { background: var(--paper); padding-top: 120px; }
+.portfolio__head { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
 .portfolio__row {
   max-width: var(--max);
   margin: 0 auto;
-  gap: 17px;
-  padding: 64px var(--pad);
+  gap: 24px;
+  padding: 56px var(--pad) 0;
   overflow: visible;
 }
+/* шесть фото по две колонки сетки из 12 */
 .portfolio__row img {
-  flex: var(--w) 1 0;
+  flex: 1 1 0;
   min-width: 0;
-  height: calc(var(--u) * 287);
+  height: round(calc(var(--u) * 300), 1px);
   object-fit: cover;
 }
 
@@ -310,7 +313,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .svc__num { color: var(--red); font-weight: 600; font-size: 14px; letter-spacing: 0.02em; }
 .svc__title { font-family: var(--inter); font-weight: 600; font-size: 36px; line-height: 40px; letter-spacing: -0.02em; }
-.svc__price { font-size: 28px; letter-spacing: -0.02em; white-space: nowrap; }
+.svc__price { font-family: var(--inter); font-weight: 700; font-size: 28px; letter-spacing: -0.03em; color: var(--red); white-space: nowrap; }
+.svc.is-open .svc__price { color: #fff; }
 .svc__icon {
   width: 24px; height: 24px;
   background: url("assets/icons/arrow-down-right-dark.svg") center / contain no-repeat;
@@ -330,7 +334,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .svc__inc li::before { content: "— "; }
 .svc__book { grid-column: 3 / 5; grid-row: 1; display: flex; flex-direction: column; gap: 20px; }
 .svc__format { color: rgba(255,255,255,.8); font-size: 16px; line-height: 24px; white-space: nowrap; }
-.svc__book .btn { width: 100%; }
+/* кнопка с тем же начертанием, что «Записаться» в шапке */
+.svc__book .btn { width: 100%; font-weight: 700; letter-spacing: -0.01em; text-transform: uppercase; }
 
 .svc.is-open { background: var(--red); border-bottom-color: transparent; }
 .svc.is-open .svc__head { color: #fff; padding-bottom: 28px; }
@@ -344,7 +349,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .reviews__head, .reviews__body { max-width: var(--max); margin: 0 auto; }
 .reviews__head { padding: 0 var(--pad); }
 .reviews__ctrl { display: flex; align-items: center; gap: 8px; }
-.reviews__count { color: var(--muted); font-size: 17px; margin-right: 16px; }
 .arrow-btn {
   width: 48px; height: 48px;
   display: grid; place-items: center;
@@ -370,9 +374,19 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .review__shot--empty { background: #292929; color: var(--muted); font-size: 13px; }
 
 /* ---------- образы ---------- */
-.looks { background: #fff; padding: 25px 0; }
-.looks__row { gap: 50px; padding: 0 var(--pad); cursor: grab; }
-.looks__row img { width: 260px; height: 364px; object-fit: cover; }
+.looks { --gap: 50px; background: #fff; padding: 25px 0; }
+.looks__viewport { overflow: hidden; }
+/* лента едет влево и бесконечно повторяется; при наведении замирает */
+.looks__track {
+  display: flex;
+  gap: var(--gap);
+  width: max-content;
+  padding-right: var(--gap);
+  animation: looks-run 150s linear infinite;
+}
+.looks__viewport:hover .looks__track { animation-play-state: paused; }
+.looks__track img { flex: 0 0 auto; width: 260px; height: 364px; object-fit: cover; }
+@keyframes looks-run { to { transform: translateX(-50%); } }
 
 /* ---------- вопросы ---------- */
 .faq {
@@ -425,24 +439,25 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .banner img { width: 100%; height: auto; aspect-ratio: 1440 / 567; object-fit: cover; }
 
 /* ---------- подвал ---------- */
-.footer { background: var(--paper); padding: 96px var(--pad) 32px; }
+.footer { background: var(--ink); color: #fff; padding: 96px var(--pad) 32px; }
 .footer > * { max-width: calc(var(--max) - 2 * var(--pad)); margin-left: auto; margin-right: auto; }
 .footer__top { display: flex; justify-content: space-between; gap: 48px; }
+.footer__btn { padding: 20px 48px; font-size: 18px; }
 .footer__cta { display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
 .footer__title { font-family: var(--inter); font-weight: 800; font-size: 48px; line-height: 50px; letter-spacing: -0.04em; }
 .footer__cols { display: flex; gap: 24px; }
 .footer__col { width: 209px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; font-size: 16px; letter-spacing: -0.01em; }
-.footer__col a:hover { color: var(--red); }
-.footer__label { color: var(--muted-2); font-weight: 600; font-size: 12px; letter-spacing: 0.04em; }
+.footer__col a:hover { color: var(--red-bright); }
+.footer__label { color: var(--muted); font-weight: 600; font-size: 12px; letter-spacing: 0.04em; }
 .u { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
 .footer__legal {
   margin-top: 72px;
   padding-top: 20px;
-  border-top: 1px solid var(--line-light);
+  border-top: 1px solid var(--line-dark);
   display: flex;
   justify-content: space-between;
   gap: 24px;
-  color: var(--muted-2);
+  color: var(--muted);
   font-size: 13px;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -478,7 +493,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
   /* первый экран */
   .hero { background: var(--paper); }
-  .hero__stage { height: calc(var(--m) * 844); max-width: 480px; }
+  .hero__stage { height: round(calc(var(--m) * 844), 1px); max-width: 480px; }
   .hero__card, .hero__studio { display: none; }
   .hero__photo {
     left: calc(var(--m) * -9);
@@ -535,7 +550,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .fit__photo { display: none; }
 
   /* портфолио */
-  .portfolio__row { gap: 16px; padding: 40px 20px; overflow-x: auto; }
+  .portfolio { padding-top: 72px; }
+  .portfolio__head { padding: 0 20px; }
+  .portfolio__row { gap: 16px; padding: 32px 20px 0; overflow-x: auto; }
   .portfolio__row img { flex: 0 0 auto; width: auto; height: 300px; }
 
   /* услуги */
@@ -570,8 +587,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   /* отзывы */
   .reviews { padding: 72px 0 80px; }
   .reviews__head { padding: 0 20px; }
-  .reviews__count { font-size: 15px; margin: 0; }
-  .arrow-btn { display: none; }
+    .arrow-btn { display: none; }
   .reviews__body { display: block; margin-top: 32px; padding-left: 0; }
   .reviews__quote { padding: 0 20px; gap: 14px; }
   .reviews__quote p { font-size: 26px; line-height: 30px; }
@@ -580,9 +596,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .review__shot { height: 195px; }
 
   /* образы */
-  .looks { padding: 56px 0; }
-  .looks__row { gap: 40px; padding: 0 20px; }
-  .looks__row img { width: 220px; height: 308px; }
+  .looks { --gap: 40px; padding: 56px 0; }
+  .looks__track { animation-duration: 120s; }
+  .looks__track img { width: 220px; height: 308px; }
 
   /* вопросы */
   .faq { display: block; padding: 72px 20px 80px; }
@@ -607,5 +623,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  /* без анимации ленту образов можно листать вручную */
+  .looks__viewport { overflow-x: auto; }
+  .looks__track { animation: none; }
+  .looks__track [aria-hidden] { display: none; }
   * { transition: none !important; }
 }
