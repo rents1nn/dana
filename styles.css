@@ -382,7 +382,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ---------- образы ---------- */
 .looks { --gap: 50px; background: #fff; padding: 25px 0; }
 .looks__viewport { overflow: hidden; }
-/* лента едет влево и бесконечно повторяется; при наведении замирает */
+/* лента едет влево и бесконечно повторяется, не останавливаясь */
 .looks__track {
   display: flex;
   gap: var(--gap);
@@ -390,7 +390,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   padding-right: var(--gap);
   animation: looks-run 150s linear infinite;
 }
-.looks__viewport:hover .looks__track { animation-play-state: paused; }
 .looks__track img { flex: 0 0 auto; width: 260px; height: 364px; object-fit: cover; }
 @keyframes looks-run { to { transform: translateX(-50%); } }
 
@@ -440,13 +439,20 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .qa:not(.is-open) .qa__head:hover .qa__icon { transform: translate(2px, 2px); }
 
 /* ---------- фото ---------- */
-.banner { background: #fff; }
-.banner img { width: 100%; height: auto; aspect-ratio: 1440 / 567; object-fit: cover; }
 
 /* ---------- подвал ---------- */
-.footer { background: var(--ink); color: #fff; padding: 96px var(--pad) 32px; }
-.footer > * { max-width: calc(var(--max) - 2 * var(--pad)); margin-left: auto; margin-right: auto; }
-.footer__top { display: flex; justify-content: space-between; gap: 48px; }
+.footer { background: var(--ink); color: #fff; padding: 0 0 32px; }
+/* поля сетки: 32px, а на экранах шире 1440 содержимое по центру */
+.footer { --edge: max(var(--pad), calc((100% - var(--max)) / 2 + var(--pad))); }
+/* десктоп: слева вопрос и кнопка, справа фото (полоса с фото над подвалом скрыта) */
+/* фото на всю ширину, вопрос и кнопка лежат поверх него слева */
+.footer__hero { position: relative; }
+.footer__hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 55%);
+}
+.footer__photo { width: 100%; height: auto; aspect-ratio: 1440 / 567; object-fit: cover; }
+.footer__hero .footer__cta { position: absolute; z-index: 1; left: var(--edge); top: 50%; transform: translateY(-50%); }
 .footer__btn { padding: 20px 48px; font-size: 18px; }
 .footer__cta { display: flex; flex-direction: column; gap: 28px; align-items: flex-start; }
 .footer__title { font-family: var(--inter); font-weight: 800; font-size: 48px; line-height: 1.12; letter-spacing: -0.04em; }
@@ -456,7 +462,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .footer__label { color: var(--muted); font-weight: 600; font-size: 12px; letter-spacing: 0.04em; }
 .u { text-decoration: underline; text-underline-offset: 2px; text-decoration-thickness: 1px; }
 .footer__legal {
-  margin-top: 72px;
+  margin: 32px var(--edge) 0;
   padding-top: 20px;
   border-top: 1px solid var(--line-dark);
   display: flex;
@@ -480,7 +486,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .fit { padding-right: var(--pad); }
   .reviews__quote { flex-basis: 340px; }
   .reviews__quote p { font-size: 30px; line-height: 34px; }
-  .footer__top { flex-direction: column; }
 }
 
 /* =========================================================
@@ -501,7 +506,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .hero__stage { height: round(calc(var(--m) * 844), 1px); max-width: 480px; }
   .hero__card, .hero__studio { display: none; }
   .hero__photo {
-    left: calc(var(--m) * -9);
+    left: calc(var(--m) * 9);
     top: calc(var(--m) * 311);
     width: calc(var(--m) * 399);
     height: calc(var(--m) * 657);
@@ -617,8 +622,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .qa__a { margin: -8px 0 0 44px; padding: 0 12px 22px 0; font-size: 15px; line-height: 22px; }
 
   /* подвал */
-  .footer { padding: 64px 20px 28px; }
-  .footer__top { flex-direction: column; gap: 40px; }
+  .footer { padding: 0 0 28px; }
+  /* на телефоне фото тонкой полосой, вопрос и кнопка под ним */
+  .footer__hero::after { display: none; }
+  .footer__hero .footer__cta { position: static; transform: none; padding: 64px 20px 0; }
   .footer__title { font-size: 34px; line-height: 1.12; }
   .footer__cta { gap: 20px; align-items: stretch; }
   .footer__btn { width: 100%; padding: 22px 20px; }
