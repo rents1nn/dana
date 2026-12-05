@@ -412,7 +412,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   padding: 26px 0;
   text-align: left;
 }
-.qa__num { font-weight: 600; font-size: 15px; letter-spacing: 0.02em; }
+.qa__num { color: var(--red-bright); font-weight: 600; font-size: 15px; letter-spacing: 0.02em; }
 .qa__q { font-family: var(--inter); font-weight: 600; font-size: 22px; line-height: 27px; letter-spacing: -0.01em; }
 .qa__icon {
   grid-column: 4;
@@ -431,7 +431,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   letter-spacing: -0.01em;
 }
 .qa.is-open .qa__head { align-items: start; }
-.qa.is-open .qa__num { color: var(--red-bright); }
+.qa.is-open .qa__q { color: var(--red-bright); }
 .qa.is-open .qa__icon { background-image: url("assets/icons/arrow-up-right-faq.svg"); }
 .qa.is-open .qa__a { display: block; }
 .qa:not(.is-open) .qa__head:hover .qa__icon { transform: translate(2px, 2px); }
