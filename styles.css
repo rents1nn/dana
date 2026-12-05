@@ -138,6 +138,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 }
 .header__nav a:hover::after { transform: scaleX(1); }
 .header__menu { display: none; padding: 10px 18px; font-size: 15px; letter-spacing: 0.02em; }
+.btn--red.header__menu { font-weight: 700; }
 
 /* мобильное меню */
 .mmenu {
@@ -151,7 +152,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   padding: 16px 20px 32px;
 }
 .mmenu[hidden] { display: none; }
-.mmenu__close { align-self: flex-end; }
+/* крестик закрытия: зона нажатия 44×44 */
+.mmenu__close { align-self: flex-end; width: 44px; height: 44px; display: grid; place-items: center; margin: -2px -10px 0 0; color: #fff; }
+.mmenu__close:active { color: var(--red-bright); }
 .mmenu__nav {
   display: flex;
   flex-direction: column;
@@ -432,8 +435,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   letter-spacing: -0.01em;
 }
 .qa.is-open .qa__head { align-items: start; }
-.qa.is-open .qa__q { color: var(--red-bright); }
-.qa.is-open .qa__icon { background-image: url("assets/icons/arrow-up-right-faq.svg"); }
+.qa.is-open .qa__icon { background-image: url("assets/icons/arrow-up-right-faq.svg?v=2"); }
 .qa.is-open .qa__a { display: block; }
 .qa:not(.is-open) .qa__head:hover .qa__icon { transform: translate(2px, 2px); }
 

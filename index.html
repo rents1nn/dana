@@ -10,7 +10,7 @@
   <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="preload" href="assets/img/dana.webp?v=2" as="image">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 
@@ -25,12 +25,14 @@
       <a href="#contacts">контакты</a>
     </nav>
     <a class="btn btn--red header__cta" href="https://t.me/pizzahubbbd?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D1%82%D0%B5%D0%B1%D0%B5" target="_blank" rel="noopener">Записаться</a>
-    <button class="btn btn--ink header__menu" type="button" aria-expanded="false" aria-controls="mobile-menu">МЕНЮ</button>
+    <button class="btn btn--red header__menu" type="button" aria-expanded="false" aria-controls="mobile-menu">МЕНЮ</button>
   </header>
 
   <!-- Мобильное меню -->
   <div class="mmenu" id="mobile-menu" hidden>
-    <button class="btn btn--light mmenu__close" type="button">ЗАКРЫТЬ</button>
+    <button class="mmenu__close" type="button" aria-label="Закрыть меню">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4L20 20M20 4L4 20" stroke="currentColor" stroke-width="2"/></svg>
+    </button>
     <nav class="mmenu__nav" aria-label="Мобильное меню">
       <a href="#portfolio">портфолио</a>
       <a href="#services">услуги</a>
@@ -344,13 +346,6 @@
       <div class="footer__cta">
         <p class="footer__title">ГОТОВЫ НАЙТИ<br>СВОЙ СТИЛЬ?</p>
         <a class="btn btn--red footer__btn" href="https://t.me/pizzahubbbd?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F%20%D0%BA%20%D1%82%D0%B5%D0%B1%D0%B5" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a>
-      </div>
-      <div class="footer__cols">
-        <div class="footer__col">
-          <p class="footer__label">СВЯЗЬ</p>
-          <a href="https://t.me/pizzahubbbd" target="_blank" rel="noopener">Telegram: @pizzahubbbd</a>
-          <p>Оренбург и&nbsp;онлайн</p>
-        </div>
       </div>
     </div>
     <div class="footer__legal">
