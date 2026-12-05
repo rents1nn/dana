@@ -182,7 +182,12 @@
     el.addEventListener('scroll', () => !motion && wait(), { passive: true });
     wait();
 
+    let viewWidth = el.clientWidth;
     window.addEventListener('resize', () => {
+      // на телефоне resize приходит и от скрывающейся адресной строки: меняется только высота,
+      // ленту в этом случае не трогаем
+      if (el.clientWidth === viewWidth && Math.abs(setWidth() - width) < 0.5) return;
+      viewWidth = el.clientWidth;
       stop();
       width = setWidth();
       el.scrollLeft = width * (1 + progress);
