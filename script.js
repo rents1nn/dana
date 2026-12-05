@@ -3,7 +3,8 @@
    2. Мобильное меню
    3. Стрелки ленты отзывов
    4. Бегущая лента образов
-   5. Перетаскивание лент мышью на десктопе */
+   5. Бесконечная лента портфолио (листается вручную)
+   6. Перетаскивание лент мышью на десктопе */
 
 (() => {
   // ---------- 1. Аккордеоны ----------
@@ -80,10 +81,60 @@
     });
   });
 
-  // ---------- 5. Перетаскивание лент мышью ----------
+  // ---------- 5. Бесконечная лента портфолио ----------
+  // Три одинаковых набора фото подряд. Пользователь всегда в среднем: дойдя до соседнего,
+  // незаметно переносим прокрутку на ширину набора назад или вперёд.
+  document.querySelectorAll('[data-loop]').forEach((el) => {
+    const originals = [...el.children];
+    const copy = (item) => {
+      const c = item.cloneNode(true);
+      c.alt = '';
+      c.setAttribute('aria-hidden', 'true');
+      return c;
+    };
+    el.prepend(...originals.map(copy));
+    el.append(...originals.map(copy));
+
+    const setWidth = () => originals[0].getBoundingClientRect().left - el.children[0].getBoundingClientRect().left;
+    let width = setWidth();
+    let progress = 0; // положение внутри набора, 0..1
+    el.scrollLeft = width;
+    // браузер может сам сдвинуть ленту после вставки копий, поэтому ставим позицию ещё раз
+    requestAnimationFrame(() => (el.scrollLeft = width));
+
+    const recentre = () => {
+      // запас в 1px: позиция прокрутки бывает дробной
+      if (el.scrollLeft < width - 1) el.scrollLeft += width;
+      else if (el.scrollLeft >= width * 2 - 1) el.scrollLeft -= width;
+    };
+    let idle;
+    el.addEventListener('scroll', () => {
+      progress = (el.scrollLeft % width) / width;
+      // у самого края переносим сразу, иначе после остановки, чтобы не сбить инерцию пальца
+      if (el.scrollLeft < width * 0.25 || el.scrollLeft > width * 2.5 - el.clientWidth) recentre();
+      clearTimeout(idle);
+      idle = setTimeout(() => {
+        if (!el.classList.contains('is-dragging')) recentre();
+      }, 150);
+    }, { passive: true });
+
+    window.addEventListener('resize', () => {
+      width = setWidth();
+      el.scrollLeft = width * (1 + progress);
+    });
+
+    // перед появлением на экране догружаем все фото, чтобы при прокрутке не было пустых мест
+    new IntersectionObserver((entries, observer) => {
+      if (!entries[0].isIntersecting) return;
+      el.querySelectorAll('img').forEach((img) => (img.loading = 'eager'));
+      observer.disconnect();
+    }, { rootMargin: '800px' }).observe(el);
+  });
+
+  // ---------- 6. Перетаскивание лент мышью ----------
   document.querySelectorAll('.scroller').forEach((el) => {
     let startX = 0;
-    let startScroll = 0;
+    let lastX = 0;
     let moved = false;
     let active = false;
 
@@ -92,7 +143,7 @@
       active = true;
       moved = false;
       startX = e.clientX;
-      startScroll = el.scrollLeft;
+      lastX = e.clientX;
     });
     el.addEventListener('pointermove', (e) => {
       if (!active) return;
@@ -102,7 +153,10 @@
         el.classList.add('is-dragging');
         el.setPointerCapture(e.pointerId);
       }
-      if (moved) el.scrollLeft = startScroll - dx;
+      if (moved) {
+        el.scrollLeft -= e.clientX - lastX;
+        lastX = e.clientX;
+      }
     });
     const stop = () => {
       active = false;

@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dana, стилист и арт-директор, Оренбург и онлайн</title>
-  <meta name="description" content="Стилист и арт-директор Dana. Разбор гардероба, стилист на месяц, арт-директор на съёмку, консультации. Оренбург и онлайн.">
+  <title>Dana, стилист и арт-директор, онлайн и офлайн</title>
+  <meta name="description" content="Стилист и арт-директор Dana. Разбор гардероба, стилист на месяц, арт-директор на съёмку, консультации. Онлайн и офлайн.">
   <!-- Шрифты подключены локально, без запросов к Google -->
   <link rel="preload" href="assets/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="preload" href="assets/img/dana.webp?v=2" as="image">
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body>
 
@@ -73,10 +73,10 @@
 
         <figure class="hero__studio">
           <img src="assets/img/studio.webp" alt="Dana в студии среди вешалок с одеждой" width="1024" height="820">
-          <figcaption><span class="hero__studio-label">ОНЛАЙН И&nbsp;ОРЕНБУРГ</span><span class="card__num">(04)</span></figcaption>
+          <figcaption><span class="hero__studio-label">ОНЛАЙН И&nbsp;ОФЛАЙН</span><span class="card__num">(04)</span></figcaption>
         </figure>
 
-        <div class="hero__ribbon">ОНЛАЙН И&nbsp;ОРЕНБУРГ</div>
+        <div class="hero__ribbon">ОНЛАЙН И&nbsp;ОФЛАЙН</div>
       </div>
     </section>
 
@@ -116,17 +116,21 @@
     </section>
 
     <!-- Портфолио -->
-    <section class="portfolio" id="portfolio" aria-labelledby="portfolio-title">
-      <div class="portfolio__head">
-        <h2 class="h2" id="portfolio-title">ПОРТФОЛИО</h2>
-      </div>
-      <div class="scroller portfolio__row">
-        <img src="assets/img/portfolio-01.webp" alt="Образ в платье с цветочным принтом на траве" width="1333" height="2000" loading="lazy">
-        <img src="assets/img/portfolio-02.webp" alt="Красное худи, плиссированная юбка и красная сумка" width="600" height="800" loading="lazy">
-        <img src="assets/img/portfolio-03.webp" alt="Образ с клетчатой юбкой на фоне кованых ворот" width="640" height="800" loading="lazy">
-        <img src="assets/img/portfolio-04.webp" alt="Кожаная куртка и брюки в полоску" width="640" height="800" loading="lazy">
-        <img src="assets/img/portfolio-05.webp" alt="Чёрный жакет, белая рубашка и кожаная сумка" width="800" height="710" loading="lazy">
-        <img src="assets/img/portfolio-06.webp" alt="Платье с цветочным принтом и длинные перчатки" width="820" height="1024" loading="lazy">
+    <section class="portfolio" id="portfolio" aria-label="Портфолио">
+      <div class="scroller portfolio__row" data-loop tabindex="0">
+        <img src="assets/img/work-01.webp" alt="Красная кожаная куртка, светлые джинсы и красная сумка в красной галерее" width="640" height="905" loading="lazy">
+        <img src="assets/img/work-02.webp" alt="Красная кожаная куртка, футболка с принтом и чёрные кожаные брюки" width="640" height="853" loading="lazy">
+        <img src="assets/img/work-03.webp" alt="Кремовый корсетный жакет, крест на бархатной ленте и кожаные брюки" width="640" height="853" loading="lazy">
+        <img src="assets/img/work-11.webp" alt="Съёмка в саду: платье в цветочек, длинные перчатки и сапоги, модель лежит на траве" width="640" height="853" loading="lazy">
+        <img src="assets/img/work-04.webp" alt="Чёрное пальто с объёмным меховым шарфом" width="640" height="853" loading="lazy">
+        <img src="assets/img/work-05.webp" alt="Красное худи со значками, футболка с кошкой, плиссированная юбка и красная сумка" width="640" height="853" loading="lazy">
+        <img src="assets/img/work-06.webp" alt="Красное худи со значками, джинсы, кеды и красная сумка" width="640" height="853" loading="lazy">
+        <img src="assets/img/work-12.webp" alt="Съёмка у деревянного забора: платье в цветочек, перчатки и шланг с водой" width="640" height="853" loading="lazy">
+        <img src="assets/img/work-07.webp" alt="Чёрное лаковое платье, прозрачные рукава и высокие сапоги на шнуровке" width="640" height="853" loading="lazy">
+        <img src="assets/img/work-08.webp" alt="Чёрное пальто оверсайз, красный капюшон и шапка" width="640" height="853" loading="lazy">
+        <img src="assets/img/work-09.webp" alt="Белый лонгслив с принтом и джинсы с принтом зебры" width="640" height="853" loading="lazy">
+        <img src="assets/img/work-13.webp" alt="Детали образа: прозрачное платье в цветочек, чёрные бусы и длинные перчатки" width="640" height="800" loading="lazy">
+        <img src="assets/img/work-10.webp" alt="Жёлтое худи со звёздами и чёрные кожаные брюки" width="640" height="800" loading="lazy">
       </div>
     </section>
 
@@ -236,16 +240,17 @@
 
         <div class="scroller reviews__row" data-reviews>
           <figure class="review">
-            <div class="review__shot"><img src="assets/img/review-01.webp" alt="Скриншот отзыва: «Дана, это была супер-работа!»" width="1280" height="798" loading="lazy"></div>
+            <div class="review__shot"><img src="assets/img/review-02.webp" alt="Скриншот отзыва: «Мне очень понравился наш мэтч, ты чувствуешь стиль человека»" width="700" height="1498" loading="lazy"></div>
             <figcaption class="tag"><span class="tag__num">(01)</span>разбор гардероба</figcaption>
           </figure>
-          <figure class="review"><div class="review__shot review__shot--empty">скриншот переписки</div><figcaption class="tag"><span class="tag__num">(02)</span>стилист на&nbsp;месяц</figcaption></figure>
-          <figure class="review"><div class="review__shot review__shot--empty">скриншот переписки</div><figcaption class="tag"><span class="tag__num">(03)</span>консультация</figcaption></figure>
-          <figure class="review"><div class="review__shot review__shot--empty">скриншот переписки</div><figcaption class="tag"><span class="tag__num">(04)</span>арт-директор на&nbsp;съёмку</figcaption></figure>
-          <figure class="review"><div class="review__shot review__shot--empty">скриншот переписки</div><figcaption class="tag"><span class="tag__num">(05)</span>разбор гардероба</figcaption></figure>
-          <figure class="review"><div class="review__shot review__shot--empty">скриншот переписки</div><figcaption class="tag"><span class="tag__num">(06)</span>стилист на&nbsp;месяц</figcaption></figure>
-          <figure class="review"><div class="review__shot review__shot--empty">скриншот переписки</div><figcaption class="tag"><span class="tag__num">(07)</span>консультация</figcaption></figure>
-          <figure class="review"><div class="review__shot review__shot--empty">скриншот переписки</div><figcaption class="tag"><span class="tag__num">(08)</span>арт-директор на&nbsp;съёмку</figcaption></figure>
+          <figure class="review">
+            <div class="review__shot"><img src="assets/img/review-03.webp" alt="Скриншот отзыва: «Даночка, спасибо тебе за консультацию и подробный разбор гардероба»" width="700" height="1335" loading="lazy"></div>
+            <figcaption class="tag"><span class="tag__num">(02)</span>разбор гардероба</figcaption>
+          </figure>
+          <figure class="review">
+            <div class="review__shot"><img src="assets/img/review-04.webp" alt="Скриншот отзыва: «Дана, это была супер-работа!»" width="700" height="578" loading="lazy"></div>
+            <figcaption class="tag"><span class="tag__num">(03)</span>стилист на&nbsp;месяц</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -308,10 +313,10 @@
         <div class="qa">
           <button class="qa__head" type="button" aria-expanded="false">
             <span class="qa__num">(05)</span>
-            <span class="qa__q">МОЖНО РАБОТАТЬ ОНЛАЙН, ЕСЛИ Я&nbsp;НЕ&nbsp;В&nbsp;ОРЕНБУРГЕ?</span>
+            <span class="qa__q">МОЖНО РАБОТАТЬ ОНЛАЙН?</span>
             <span class="qa__icon" aria-hidden="true"></span>
           </button>
-          <p class="qa__a">Да. Консультацию и&nbsp;стилиста на&nbsp;месяц можно пройти онлайн: созваниваемся по&nbsp;видео, вы&nbsp;присылаете фото вещей, а&nbsp;образы и&nbsp;подборки получаете в&nbsp;переписке. Разбор гардероба проходит у&nbsp;вас дома в&nbsp;Оренбурге.</p>
+          <p class="qa__a">Да. Консультацию и&nbsp;стилиста на&nbsp;месяц можно пройти онлайн: созваниваемся по&nbsp;видео, вы&nbsp;присылаете фото вещей, а&nbsp;образы и&nbsp;подборки получаете в&nbsp;переписке. Разбор гардероба проходит офлайн, у&nbsp;вас дома.</p>
         </div>
         <div class="qa">
           <button class="qa__head" type="button" aria-expanded="false">
@@ -352,6 +357,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=2" defer></script>
+  <script src="script.js?v=3" defer></script>
 </body>
 </html>

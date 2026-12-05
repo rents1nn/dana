@@ -171,8 +171,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .mmenu__cta { margin-top: auto; padding: 20px; font-size: 18px; }
 
 /* ---------- первый экран (десктоп: композиция по макету) ---------- */
-.hero, .portfolio { container-type: inline-size; }
-.hero__stage, .portfolio__row { --u: calc(min(100cqw, 1440px) / 1440); }
+.hero { container-type: inline-size; }
+.hero__stage { --u: calc(min(100cqw, 1440px) / 1440); }
 .hero { background: var(--hero-bg); overflow: hidden; }
 .hero__stage {
   position: relative;
@@ -284,22 +284,17 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* ---------- портфолио ---------- */
 /* отступы как в «Отзывах»: 120 сверху и снизу, 64 от заголовка до фото */
 /* чёрный, как «Кому подойдёт» над ним: верхний отступ даёт предыдущий блок */
-.portfolio { background: var(--ink); color: #fff; padding: 0 0 120px; }
-.portfolio__head { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+.portfolio { background: var(--ink); padding: 0 0 120px; scroll-margin-top: 32px; }
+/* лента по кругу, листается вручную; края обрезаны по сетке, на экране пять фото */
 .portfolio__row {
-  max-width: var(--max);
-  margin: 64px auto 0;
   gap: 24px;
-  padding: 0 var(--pad);
-  overflow: visible;
+  width: calc(100% - 2 * var(--pad));
+  max-width: calc(var(--max) - 2 * var(--pad));
+  margin: 0 auto;
+  scroll-padding-inline: 0;
+  cursor: grab;
 }
-/* шесть фото по две колонки сетки из 12 */
-.portfolio__row img {
-  flex: 1 1 0;
-  min-width: 0;
-  height: round(calc(var(--u) * 300), 1px);
-  object-fit: cover;
-}
+.portfolio__row img { flex: 0 0 calc((100% - 4 * 24px) / 5); min-width: 0; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
 
 /* ---------- услуги ---------- */
 .services { background: var(--paper); }
@@ -369,15 +364,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .reviews__quote p { font-family: var(--inter); font-weight: 400; font-size: 36px; line-height: 40px; letter-spacing: -0.03em; }
 .reviews__row { flex: 1 1 auto; min-width: 0; gap: 24px; padding-right: var(--pad); cursor: grab; }
 .review { width: 326px; display: flex; flex-direction: column; gap: 12px; }
+/* карточки высокие: длинные скриншоты переписки видны целиком и читаются */
 .review__shot {
-  height: 244px;
-  background: #2f2f2f;
-  display: grid;
-  place-items: center;
+  height: 600px;
+  background: #2c2c2c;
   overflow: hidden;
 }
 .review__shot img { width: 100%; height: 100%; object-fit: contain; filter: grayscale(1); }
-.review__shot--empty { background: #292929; color: var(--muted); font-size: 13px; }
 
 /* ---------- образы ---------- */
 .looks { --gap: 50px; background: #fff; padding: 25px 0; }
@@ -561,11 +554,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .fit__cta { width: 100%; padding: 20px 32px; }
   .fit__photo { display: none; }
 
-  /* портфолио */
+  /* портфолио: та же лента, фото фиксированного размера */
   .portfolio { padding: 0 0 80px; }
-  .portfolio__head { padding: 0 20px; }
-  .portfolio__row { margin-top: 32px; gap: 8px; padding: 0 20px; overflow-x: auto; }
-  .portfolio__row img { flex: 0 0 auto; width: auto; height: 300px; }
+  .portfolio__row { gap: 8px; }
+  .portfolio__row img { flex: 0 0 225px; height: 300px; }
 
   /* услуги */
   .services { padding: 72px 20px 80px; }
@@ -604,7 +596,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .reviews__quote p { font-size: 26px; line-height: 30px; }
   .reviews__row { margin-top: 32px; gap: 8px; padding: 0 20px; }
   .review { width: 260px; }
-  .review__shot { height: 195px; }
+  .review__shot { height: 560px; }
 
   /* образы */
   .looks { --gap: 40px; padding: 56px 0; }
