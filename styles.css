@@ -280,7 +280,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ---------- портфолио ---------- */
 /* отступы как в «Отзывах»: 120 сверху и снизу, 64 от заголовка до фото */
-.portfolio { background: var(--grey); padding: 120px 0; }
+/* чёрный, как «Кому подойдёт» над ним: верхний отступ даёт предыдущий блок */
+.portfolio { background: var(--ink); color: #fff; padding: 0 0 120px; }
 .portfolio__head { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
 .portfolio__row {
   max-width: var(--max);
@@ -554,7 +555,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .fit__photo { display: none; }
 
   /* портфолио */
-  .portfolio { padding: 72px 0 80px; }
+  .portfolio { padding: 0 0 80px; }
   .portfolio__head { padding: 0 20px; }
   .portfolio__row { margin-top: 32px; gap: 8px; padding: 0 20px; overflow-x: auto; }
   .portfolio__row img { flex: 0 0 auto; width: auto; height: 300px; }
