@@ -380,17 +380,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 /* ---------- образы ---------- */
 .looks { --gap: 50px; background: #fff; padding: 25px 0; }
-.looks__viewport { overflow: hidden; }
-/* лента едет влево и бесконечно повторяется, не останавливаясь */
-.looks__track {
-  display: flex;
-  gap: var(--gap);
-  width: max-content;
-  padding-right: var(--gap);
-  animation: looks-run 150s linear infinite;
-}
-.looks__track img { flex: 0 0 auto; width: 260px; height: 364px; object-fit: cover; }
-@keyframes looks-run { to { transform: translateX(-50%); } }
+.looks__row { gap: var(--gap); scroll-padding-inline: 0; cursor: grab; }
+.looks__row img { flex: 0 0 auto; width: 260px; height: 364px; object-fit: cover; }
 
 /* ---------- вопросы ---------- */
 .faq {
@@ -606,8 +597,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
   /* образы */
   .looks { --gap: 40px; padding: 56px 0; }
-  .looks__track { animation-duration: 120s; }
-  .looks__track img { width: 220px; height: 308px; }
+  .looks__row img { width: 220px; height: 308px; }
 
   /* вопросы */
   .faq { display: block; padding: 72px 20px 80px; }
@@ -634,9 +624,5 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  /* без анимации ленту образов можно листать вручную */
-  .looks__viewport { overflow-x: auto; }
-  .looks__track { animation: none; }
-  .looks__track [aria-hidden] { display: none; }
   * { transition: none !important; }
 }
