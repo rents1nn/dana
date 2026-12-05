@@ -90,6 +90,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .scroller > * { flex: 0 0 auto; scroll-snap-align: start; }
 .scroller.is-dragging { cursor: grabbing; scroll-snap-type: none; }
 .scroller.is-dragging * { pointer-events: none; }
+/* лента портфолио движется сама, прилипание к фото мешало бы */
+.scroller[data-loop] { scroll-snap-type: none; }
+.scroller > .loop-track { display: flex; flex: 0 0 100%; min-width: 0; gap: inherit; }
+.loop-track > * { flex: 0 0 auto; }
 
 /* карточка «фото с подписью» */
 .card { display: flex; flex-direction: column; gap: 8px; }
@@ -285,7 +289,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 /* отступы как в «Отзывах»: 120 сверху и снизу, 64 от заголовка до фото */
 /* чёрный, как «Кому подойдёт» над ним: верхний отступ даёт предыдущий блок */
 .portfolio { background: var(--ink); padding: 0 0 120px; scroll-margin-top: 32px; }
-/* лента по кругу, листается вручную; края обрезаны по сетке, на экране пять фото */
+/* лента по кругу, движется сама и листается вручную; края обрезаны по сетке */
 .portfolio__row {
   gap: 24px;
   width: calc(100% - 2 * var(--pad));
@@ -294,7 +298,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   scroll-padding-inline: 0;
   cursor: grab;
 }
-.portfolio__row img { flex: 0 0 calc((100% - 4 * 24px) / 5); min-width: 0; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+/* у всех фото одна высота, ширина считается из неё (3:4) */
+.portfolio__row { --shot: clamp(440px, 42vw, 600px); }
+.portfolio__row img { flex: 0 0 calc(var(--shot) * 0.75); width: calc(var(--shot) * 0.75); height: var(--shot); object-fit: cover; }
 
 /* ---------- услуги ---------- */
 .services { background: var(--paper); }
@@ -557,7 +563,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   /* портфолио: та же лента, фото фиксированного размера */
   .portfolio { padding: 0 0 80px; }
   .portfolio__row { gap: 8px; }
-  .portfolio__row img { flex: 0 0 225px; height: 300px; }
+  .portfolio__row { --shot: min(400px, calc((100vw - 80px) / 0.75)); }
 
   /* услуги */
   .services { padding: 72px 20px 80px; }

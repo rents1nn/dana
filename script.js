@@ -3,7 +3,7 @@
    2. Мобильное меню
    3. Стрелки ленты отзывов
    4. Бегущая лента образов
-   5. Бесконечная лента портфолио (листается вручную)
+   5. Бесконечная лента портфолио (движется сама, можно листать вручную)
    6. Перетаскивание лент мышью на десктопе */
 
 (() => {
@@ -92,10 +92,13 @@
       c.setAttribute('aria-hidden', 'true');
       return c;
     };
-    el.prepend(...originals.map(copy));
-    el.append(...originals.map(copy));
+    // все фото лежат в одной дорожке: сама она движется анимацией, а лента вокруг листается вручную
+    const track = document.createElement('div');
+    track.className = 'loop-track';
+    track.append(...originals.map(copy), ...originals, ...originals.map(copy));
+    el.append(track);
 
-    const setWidth = () => originals[0].getBoundingClientRect().left - el.children[0].getBoundingClientRect().left;
+    const setWidth = () => originals[0].getBoundingClientRect().left - track.children[0].getBoundingClientRect().left;
     let width = setWidth();
     let progress = 0; // положение внутри набора, 0..1
     el.scrollLeft = width;
@@ -118,9 +121,84 @@
       }, 150);
     }, { passive: true });
 
+    // медленное самостоятельное движение. Двигаем дорожку анимацией transform:
+    // в отличие от прокрутки по кадрам, она умеет сдвигаться на доли пикселя и не дёргается
+    const SPEED = 30; // пикселей в секунду
+    const DELAY = 700; // пауза после того, как пользователь отпустил ленту
+    const RAMP = 900; // плавный разгон
+    const RAMP_PATH = (SPEED * RAMP) / 2000; // путь за время разгона
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const hold = { hover: false, press: false, touch: false, focus: false };
+    let motion = null;
+    let timer;
+
+    const shift = (x) => ({ transform: `translate3d(${-x}px, 0, 0)` });
+
+    const start = () => {
+      if (motion || calm.matches || Object.values(hold).some(Boolean)) return;
+      const from = (((el.scrollLeft - width) % width) + width) % width;
+      // пока дорожка движется, прокрутка стоит в начале среднего набора
+      el.scrollLeft = width;
+      const lead = width - el.scrollLeft; // поправка на округление прокрутки
+      const ramp = track.animate([shift(from + lead), shift(from + lead + RAMP_PATH)], {
+        duration: RAMP,
+        easing: 'cubic-bezier(0.333, 0, 0.667, 0.333)',
+      });
+      const run = track.animate([shift(lead), shift(lead + width)], {
+        duration: (width / SPEED) * 1000,
+        delay: RAMP,
+        iterations: Infinity,
+        iterationStart: ((from + RAMP_PATH) % width) / width,
+      });
+      motion = { ramp, run, from };
+    };
+
+    // останавливаем анимацию и переносим пройденный путь в обычную прокрутку
+    const stop = () => {
+      if (!motion) return;
+      const { ramp, run, from } = motion;
+      const time = Number(run.currentTime) || 0;
+      const path = time < RAMP
+        ? RAMP_PATH * (time / RAMP) ** 2
+        : RAMP_PATH + (SPEED * (time - RAMP)) / 1000;
+      motion = null;
+      ramp.cancel();
+      run.cancel();
+      progress = ((from + path) % width) / width;
+      el.scrollLeft = width * (1 + progress);
+    };
+
+    const wait = () => {
+      stop();
+      clearTimeout(timer);
+      timer = setTimeout(start, DELAY);
+    };
+    const set = (key, value) => {
+      if (hold[key] === value) return;
+      hold[key] = value;
+      wait();
+    };
+    el.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && set('hover', true));
+    el.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && set('hover', false));
+    el.addEventListener('pointerdown', (e) => e.pointerType === 'mouse' && set('press', true));
+    window.addEventListener('pointerup', () => set('press', false));
+    window.addEventListener('pointercancel', () => set('press', false));
+    el.addEventListener('touchstart', () => set('touch', true), { passive: true });
+    const touchEnd = (e) => set('touch', e.targetTouches.length > 0);
+    el.addEventListener('touchend', touchEnd, { passive: true });
+    el.addEventListener('touchcancel', touchEnd, { passive: true });
+    el.addEventListener('focus', () => el.matches(':focus-visible') && set('focus', true));
+    el.addEventListener('blur', () => set('focus', false));
+    el.addEventListener('wheel', wait, { passive: true });
+    // прокрутка, пока лента стоит, это прокрутка пользователя (в том числе по инерции)
+    el.addEventListener('scroll', () => !motion && wait(), { passive: true });
+    wait();
+
     window.addEventListener('resize', () => {
+      stop();
       width = setWidth();
       el.scrollLeft = width * (1 + progress);
+      wait();
     });
 
     // перед появлением на экране догружаем все фото, чтобы при прокрутке не было пустых мест
